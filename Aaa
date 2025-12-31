@@ -1,0 +1,33 @@
+import React from 'react';
+
+const cars = [
+  { id: 1, name: "Dominator", price: "150,000$", category: "Muscle" },
+  { id: 2, name: "Zentorno", price: "500,000$", category: "Super" },
+];
+
+export default function PDMDashboard() {
+  return (
+    <div className="min-h-screen bg-gray-900 text-white p-8">
+      <header className="flex justify-between items-center mb-10 border-b border-yellow-500 pb-4">
+        <h1 className="text-3xl font-bold text-yellow-500">PDM - Premium Deluxe Motorsport</h1>
+        <nav className="space-x-4">
+          <a href="#" className="hover:text-yellow-500">Catalogue</a>
+          <a href="#" className="hover:text-yellow-500">Mes Contrats</a>
+          <button className="bg-yellow-600 px-4 py-2 rounded">Connexion</button>
+        </nav>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {cars.map(car => (
+          <div key={car.id} className="bg-gray-800 p-4 rounded-lg border border-gray-700 shadow-lg">
+            <div className="h-40 bg-gray-700 rounded mb-4 flex items-center justify-center text-gray-500">Image du véhicule</div>
+            <h2 className="text-xl font-semibold">{car.name}</h2>
+            <p className="text-yellow-400 font-bold">{car.price}</p>
+            <p className="text-sm text-gray-400 italic">{car.category}</p>
+            <button className="mt-4 w-full bg-blue-600 py-2 rounded hover:bg-blue-700">Vendre</button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+} 
